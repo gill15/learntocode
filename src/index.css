@@ -1,0 +1,212 @@
+:root {
+  color-scheme: dark;
+
+  /* Approx height of sticky app bar (adjust if header wraps a lot on your device). */
+  --app-topbar-sticky-offset: calc(env(safe-area-inset-top, 0px) + max(4.25rem, 12vmin));
+
+  /* Phosphor P1-style green on tube black */
+  --phosphor: #39ff7a;
+  --phosphor-dim: #1eb84a;
+  --phosphor-faint: rgba(57, 255, 122, 0.35);
+  --phosphor-glow: rgba(57, 255, 122, 0.55);
+  --amber: #ffb020;
+  --tube-black: #070b08;
+  --tube-gray: #0d120f;
+  --bezel: #121a15;
+
+  --bg: var(--tube-black);
+  --surface: rgba(13, 28, 18, 0.75);
+  --surface2: rgba(18, 40, 26, 0.85);
+  --border: rgba(57, 255, 122, 0.28);
+  --text: #b8ffc8;
+  --muted: rgba(184, 255, 200, 0.72);
+  --muted2: rgba(184, 255, 200, 0.45);
+  --accent: var(--amber);
+  --success: #5cff9a;
+  --codeSurface: rgba(5, 15, 10, 0.95);
+
+  font-family: 'VT323', ui-monospace, 'Courier New', monospace;
+  /* Responsive base size for phones -> desktop */
+  font-size: clamp(16px, 1.2vw + 12px, 22px);
+  line-height: 1.45;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeSpeed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  position: relative;
+  background: var(--tube-black);
+  background-image:
+    radial-gradient(ellipse 120% 90% at 50% 45%, rgba(20, 55, 35, 0.35) 0%, transparent 55%),
+    radial-gradient(ellipse 80% 70% at 50% 50%, rgba(57, 255, 122, 0.06) 0%, transparent 45%),
+    linear-gradient(180deg, var(--tube-gray) 0%, var(--tube-black) 100%);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* Scanlines */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.22) 0,
+    rgba(0, 0, 0, 0.22) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.65;
+}
+
+/* Vignette + subtle phosphor tint */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.55) 100%),
+    linear-gradient(rgba(18, 255, 90, 0.03), rgba(0, 0, 0, 0.06));
+  mix-blend-mode: multiply;
+}
+
+a {
+  color: inherit;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  min-height: 100%;
+}
+
+/* CRT brightness / roll flicker on main UI */
+@keyframes crtFlicker {
+  0%,
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  2% {
+    opacity: 0.93;
+    filter: brightness(0.92);
+  }
+  4% {
+    opacity: 1;
+    filter: brightness(1.03);
+  }
+  7% {
+    opacity: 0.98;
+    filter: brightness(0.97);
+  }
+  11% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  28% {
+    opacity: 0.96;
+    filter: brightness(0.96);
+  }
+  29% {
+    opacity: 1;
+    filter: brightness(1.02);
+  }
+  51% {
+    opacity: 0.94;
+    filter: brightness(0.94);
+  }
+  52% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  68% {
+    opacity: 0.97;
+    filter: brightness(0.98);
+  }
+  72% {
+    opacity: 0.91;
+    filter: brightness(0.9);
+  }
+  74% {
+    opacity: 1;
+    filter: brightness(1.04);
+  }
+  88% {
+    opacity: 0.98;
+    filter: brightness(0.97);
+  }
+}
+
+@keyframes phosphorDither {
+  0%,
+  100% {
+    text-shadow:
+      0 0 1px var(--phosphor-faint),
+      0 0 8px var(--phosphor-glow),
+      0 0 20px rgba(57, 255, 122, 0.12);
+  }
+  50% {
+    text-shadow:
+      0 0 2px var(--phosphor-faint),
+      0 0 10px var(--phosphor-glow),
+      0 0 24px rgba(57, 255, 122, 0.18);
+  }
+}
+
+.crtScreen {
+  animation: crtFlicker 4.2s infinite;
+}
+
+.brand {
+  color: var(--phosphor);
+  text-shadow:
+    0 0 4px var(--phosphor-glow),
+    0 0 14px rgba(57, 255, 122, 0.35);
+  animation: phosphorDither 3s ease-in-out infinite;
+}
+
+.heroTitle,
+.moduleTitle,
+.panelTitle {
+  color: var(--phosphor);
+  text-shadow:
+    0 0 3px var(--phosphor-glow),
+    0 0 16px rgba(57, 255, 122, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crtScreen {
+    animation: none;
+  }
+
+  .brand {
+    animation: none;
+  }
+
+  .heroTitle,
+  .moduleTitle,
+  .panelTitle {
+    text-shadow: 0 0 4px var(--phosphor-glow);
+  }
+
+  body::before {
+    opacity: 0.35;
+  }
+}

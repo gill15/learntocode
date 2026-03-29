@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">LearnToCode</string>
+    <string name="title_activity_main">LearnToCode</string>
+    <string name="package_name">com.learntocode.app</string>
+    <string name="custom_url_scheme">com.learntocode.app</string>
+</resources>
